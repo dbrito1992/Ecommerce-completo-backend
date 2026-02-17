@@ -1,0 +1,288 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.10.xsd">
+
+    <changeSet id="3" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_address"
+            baseColumnNames="user_id"
+            referencedTableName="tb_user"
+            referencedColumnNames="id"
+            constraintName="fk_address_user" />
+    </changeSet>
+    
+    <changeSet id="5" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_orders"
+            baseColumnNames="user_id"
+            referencedTableName="tb_user"
+            referencedColumnNames="id"
+            constraintName="fk_order_user" />
+    </changeSet>
+    
+    <changeSet id="7" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_product"
+            baseColumnNames="seller_id"
+            referencedTableName="tb_user"
+            referencedColumnNames="id"
+            constraintName="fk_product_user" />
+    </changeSet>
+    
+    <changeSet id="9" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_favorities"
+            baseColumnNames="user_id"
+            referencedTableName="tb_user"
+            referencedColumnNames="id"
+            constraintName="fk_product_favorite_user" />
+    </changeSet>
+    
+    <changeSet id="11" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_gallery"
+            baseColumnNames="user_id"
+            referencedTableName="tb_user"
+            referencedColumnNames="id"
+            constraintName="fk_gallery_user" />
+    </changeSet>
+    
+    <changeSet id="13" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_gallery_carousel_ids"
+            baseColumnNames="id"
+            referencedTableName="tb_gallery"
+            referencedColumnNames="id"
+            constraintName="fk_gallery_carousel" />
+    </changeSet>
+    
+    <changeSet id="15" author="Diego Brito">
+        <createTable tableName="tb_gallery_products">
+            <column name="product_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="image_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey 
+        tableName="tb_gallery_products" 
+        columnNames="product_id, image_id" 
+        constraintName="pk_gallery_products"/>
+    </changeSet>
+
+    <changeSet id="16" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_gallery_products"
+            baseColumnNames="image_id"
+            referencedTableName="tb_gallery_products_ids"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_gallery_products_product"/>
+            
+        <addForeignKeyConstraint
+            baseTableName="tb_gallery_products_ids"
+            baseColumnNames="id"
+            referencedTableName="tb_gallery"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_gallery_products" />
+            
+        <addForeignKeyConstraint
+            baseTableName="tb_product"
+            baseColumnNames="image_id"
+            referencedTableName="tb_gallery_products_ids"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_image_principal_product"/>
+    </changeSet>
+
+    <changeSet id="17" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_gallery_products"
+            baseColumnNames="product_id"
+            referencedTableName="tb_product"
+            referencedColumnNames="id"
+            constraintName="fk_gallery_products_image"/>
+    </changeSet>
+    
+    <changeSet id="19" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_category"
+            baseColumnNames="parent_id"
+            referencedTableName="tb_category"
+            referencedColumnNames="id"
+            constraintName="fk_category_parent"/>
+    </changeSet>
+    
+    <changeSet id="21" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_orders"
+            baseColumnNames="shipping_id"
+            referencedTableName="tb_shipping"
+            referencedColumnNames="id"
+            constraintName="fk_orders_shipping"/>
+    </changeSet>
+    
+    <changeSet id="23" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_attributes_product"
+            baseColumnNames="product_id"
+            referencedTableName="tb_product"
+            referencedColumnNames="id"
+            constraintName="fk_attributes_products" />
+            
+       <addForeignKeyConstraint
+            baseTableName="tb_attributes_product_options"
+            baseColumnNames="attributesProduct_id"
+            referencedTableName="tb_attributes_product"
+            referencedColumnNames="id"
+            constraintName="fk_attributes_options_products" />
+            
+       <addForeignKeyConstraint
+            baseTableName="tb_attributes_product_options"
+            baseColumnNames="image_option_id"
+            referencedTableName="tb_gallery_products_ids"
+            referencedColumnNames="id"
+            constraintName="fk_attributes_options_images" />
+    </changeSet>
+    
+    <changeSet id="41" author="Diego Brito">
+        <addForeignKeyConstraint
+            baseTableName="tb_comments"
+            baseColumnNames="user_id"
+            referencedTableName="tb_user"
+            referencedColumnNames="id"
+            constraintName="fk_comments_user" />
+            
+        <addForeignKeyConstraint
+            baseTableName="tb_comments"
+            baseColumnNames="products_id"
+            referencedTableName="tb_product"
+            referencedColumnNames="id"
+            constraintName="fk_comments_products" />
+    </changeSet>
+    
+    <changeSet id="51" author="Diego Brito">
+    	
+    	<!--USERS COUPONS-->
+        <createTable tableName="tb_coupon_user">
+            <column name="coupons_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="users_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        
+        <addPrimaryKey 
+        tableName="tb_coupon_user" 
+        columnNames="coupons_id, users_id" 
+        constraintName="pk_cupons_users"/>
+        
+        <addForeignKeyConstraint
+            baseTableName="tb_coupon_user"
+            baseColumnNames="coupons_id"
+            referencedTableName="tb_coupon"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_cupon_users" />
+            
+         <addForeignKeyConstraint
+            baseTableName="tb_coupon_user"
+            baseColumnNames="users_id"
+            referencedTableName="tb_user"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_cupons_user" />
+            
+            
+            <!--CATEGORIES COUPONS-->
+        <createTable tableName="tb_coupon_category">
+            <column name="coupons_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        
+        <addPrimaryKey 
+        tableName="tb_coupon_category" 
+        columnNames="coupons_id, category_id" 
+        constraintName="pk_categories_users"/>
+        
+        <addForeignKeyConstraint
+            baseTableName="tb_coupon_category"
+            baseColumnNames="coupons_id"
+            referencedTableName="tb_coupon"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_categorie_coupons" />
+            
+         <addForeignKeyConstraint
+            baseTableName="tb_coupon_category"
+            baseColumnNames="category_id"
+            referencedTableName="tb_category"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_categories_coupon" />
+            
+            <!--PRODUCTS COUPONS-->
+        <createTable tableName="tb_coupon_product">
+            <column name="coupons_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        
+        <addPrimaryKey 
+        tableName="tb_coupon_product" 
+        columnNames="coupons_id, product_id" 
+        constraintName="pk_products_coupons"/>
+        
+        <addForeignKeyConstraint
+            baseTableName="tb_coupon_product"
+            baseColumnNames="coupons_id"
+            referencedTableName="tb_coupon"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_product_coupons" />
+            
+         <addForeignKeyConstraint
+            baseTableName="tb_coupon_product"
+            baseColumnNames="product_id"
+            referencedTableName="tb_product"
+            referencedColumnNames="id"
+            onDelete="CASCADE"
+            constraintName="fk_products_coupon" />
+    </changeSet>
+    
+    <changeSet id="61" author="Diego Brito">
+		 <addForeignKeyConstraint
+		    baseTableName="tb_product"
+		    baseColumnNames="interest_free_installments_id"
+		    referencedTableName="tb_interest_free_installments"
+		    referencedColumnNames="id"
+		    constraintName="fk_product_installments"/>
+    </changeSet>
+    
+    <changeSet id="81" author="Diego Brito">
+    	<addForeignKeyConstraint
+		    baseTableName="tb_reviews"
+		    baseColumnNames="products_id"
+		    referencedTableName="tb_product"
+		    referencedColumnNames="id"
+		    constraintName="fk_product_reviews"/>
+		    
+		<addForeignKeyConstraint
+		    baseTableName="tb_reviews"
+		    baseColumnNames="users_id"
+		    referencedTableName="tb_user"
+		    referencedColumnNames="id"
+		    constraintName="fk_users_reviews"/>
+	</changeSet>
+</databaseChangeLog>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        /* Estilos CSS para o e-mail */
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .content {
+            padding: 20px;
+			font-size: 17px;
+			font-weight: 500;
+        }
+		.client-content{
+			padding: 20px;
+			font-size: 15px;
+			font-weight: 500;
+		}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 th:text="${subject}">Assunto do E-mail</h1>
+    </div>
+	<div class="client-content">
+	        <p th:text="${name}">Nome do Cliente</p>
+			<p th:text="${email}">E-mail do Cliente</p>
+			<p th:text="${orderId}">Id do pedido</p>
+	 </div>
+    <div class="content">
+        <p th:text="${message}">Mensagem do e-mail</p>
+    </div>
+</body>
+</html>

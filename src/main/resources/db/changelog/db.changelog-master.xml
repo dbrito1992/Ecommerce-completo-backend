@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.10.xsd">
+        
+    <include file="db/changelog/changesets/category-changelog.xml" />
+    <include file="db/changelog/changesets/user-changelog.xml" />
+    <include file="db/changelog/changesets/address-changelog.xml" />
+    <include file="db/changelog/changesets/address-of-store-changelog.xml" />
+    <include file="db/changelog/changesets/order-changelog.xml" />
+    <include file="db/changelog/changesets/shipping-tax-changelog.xml" />
+    <include file="db/changelog/changesets/product-changelog.xml" />
+    <include file="db/changelog/changesets/attributes-products-changelog.xml" />
+    <include file="db/changelog/changesets/attributes-options-products-changelog.xml" />
+    <include file="db/changelog/changesets/attributes-options-available-products-changelog.xml" /> 
+    <include file="db/changelog/changesets/product-favorites-changelog.xml" />
+    <include file="db/changelog/changesets/galleries-changelog.xml" />
+    <include file="db/changelog/changesets/galleries-carousel-changelog.xml" />
+    <include file="db/changelog/changesets/galleries-product-changelog.xml" />
+    <include file="db/changelog/changesets/mercado-pago-changelog.xml" />
+    <include file="db/changelog/changesets/tax-default-store-changelog.xml" />
+    <include file="db/changelog/changesets/free-shipping-config-changelog.xml" />
+    <include file="db/changelog/changesets/correios-changelog.xml" />
+    <include file="db/changelog/changesets/comments-changelog.xml" />
+    <include file="db/changelog/changesets/reviews-changelog.xml" />
+    <include file="db/changelog/changesets/coupon-changelog.xml" />
+    <include file="db/changelog/changesets/interest-free-installments-changelog.xml" />
+    <include file="db/changelog/changesets/payment-changelog.xml" />
+    <include file="db/changelog/changesets/foreign-key-changelog.xml" />
+    
+</databaseChangeLog>
